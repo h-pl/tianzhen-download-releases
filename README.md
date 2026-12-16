@@ -11,6 +11,8 @@
 
 [查看发布说明和安装包校验值](https://github.com/h-pl/tianzhen-download-releases/releases/tag/v2.8.1)
 
+**查看版本**　打开「设置」，标题右侧会显示版本号。如果已安装 2.8.1，设置页仍未显示版本号，可从上方重新下载并覆盖安装。
+
 **本次修复**　部分 B 站视频在解析时出现 HTTP 412，导致视频和音频都无法下载。升级后，点击原任务旁的「重试」即可重新解析。
 
 [查看旧版 2.8.0](https://github.com/h-pl/tianzhen-download-releases/releases/tag/v2.8.0)
