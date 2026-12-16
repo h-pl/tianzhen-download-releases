@@ -1,30 +1,38 @@
 # 天真下载
 
-把 B 站或 YouTube 链接粘贴到 Mac 上，关掉窗口，下载照常继续。
+在 Windows 和 Mac 上下载 B 站与 YouTube 视频。粘贴链接或输入 BV 号，按回车保存 MP4。只想要声音？勾选「本次仅音频」，就能直接保存 WAV。
 
-**[下载天真下载 2.8.0 · macOS 安装包（DMG）](https://github.com/h-pl/tianzhen-download-releases/releases/download/v2.8.0/Tianzhen-Download-2.8.0-arm64.dmg)**
+## 下载 2.8.0
 
-适用于 Apple 芯片的 Mac，需 macOS 15 或更高版本。打开 DMG，将「天真下载」拖入「应用程序」。安装包使用本地签名，未经 Apple 公证，首次打开时系统可能拦截。
+| 安装包 | 系统要求 | 大小 |
+| --- | --- | --- |
+| **[Windows x64 · EXE](https://github.com/h-pl/tianzhen-download-releases/releases/download/v2.8.0/Tianzhen-Download-2.8.0-windows-x64.exe)** | Windows 10 版本 2004 及以上或 Windows 11，Intel / AMD 64 位 | 14.9 MB |
+| **[macOS · DMG](https://github.com/h-pl/tianzhen-download-releases/releases/download/v2.8.0/Tianzhen-Download-2.8.0-arm64.dmg)** | Apple 芯片，macOS 15 或更高版本 | 19.6 MB |
 
-- 支持多个任务同时下载，可以暂停和续传。关窗后，点菜单栏的 T 回到任务。
-- 最高画质可选 1080p、2K 或 4K，支持优先下载 HDR。实际画质取决于片源和账号权限。
-- 可以只下载 WAV，也可以从已有视频中直接提取音频。
-- 开启 MCP 后，可以用 Codex 添加下载、查询进度和定位文件。
+[查看发布说明和安装包校验值](https://github.com/h-pl/tianzhen-download-releases/releases/tag/v2.8.0)
 
-## 首次打开受阻时
+## 安装
 
-如果系统提示无法验证开发者，先核对下载的 DMG。文件保存在默认下载目录时，可以在终端运行下面的命令。
+**Windows**　双击 EXE，按提示安装。安装包尚未签名。如果系统提示缺少 WebView2，请安装[微软官方运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
 
-```sh
-shasum -a 256 "$HOME/Downloads/Tianzhen-Download-2.8.0-arm64.dmg"
-```
+**Mac**　打开 DMG，把「天真下载」拖入「应用程序」。当前版本使用本地签名，未经 Apple 公证。若首次打开受阻，请先[核对安装包并查看处理方法](https://github.com/h-pl/tianzhen-download-releases/releases/tag/v2.8.0)。
 
-2.8.0 的 SHA-256 应为 `92966501b376ae8cd34732848141c6bb0c8e22e459348aa903aace851cfc69a5`。
+## 常用操作
 
-确认来自本页、校验值一致，且已将 App 拖入「应用程序」后，如仍因未公证而无法打开，可在终端运行以下命令，移除天真下载的隔离标记。
+- **下载视频**　粘贴 B 站视频、番剧单集或 YouTube 视频链接。最高画质可选 1080p、2K 或 4K，也可优先下载 HDR。实际画质取决于片源和账号权限。
+- **提取音频**　在「已完成」里找到 MP4，点击「提取音频」即可另存 WAV，原视频会保留。
+- **后台下载**　支持多任务、暂停和续传。关闭窗口后下载继续，点击 Windows 系统托盘或 Mac 菜单栏里的天真下载图标即可返回。
+- **连接 Codex**　在「设置」中开启 MCP，点击「连接 Codex」，按提示连接后即可添加任务、查询进度和定位文件。
 
-```sh
-sudo xattr -rd com.apple.quarantine "/Applications/天真下载.app"
-```
+## 账号登录
 
-按提示输入 Mac 管理员密码，按回车，再打开天真下载。若校验值不符或系统报告恶意软件，请停止安装。
+公开内容可以先直接下载。需要登录时，打开「设置 → 账号登录」。
+
+| 平台 | Windows | Mac |
+| --- | --- | --- |
+| B 站 | 用哔哩哔哩 App 扫码确认 | 扫码或使用 Chrome 登录 |
+| YouTube | 点击「登录」，在系统浏览器登录官网，再导入本人导出的 YouTube `cookies.txt`（Netscape 格式） | 点击「登录」，在 Chrome 中完成验证 |
+
+勾选「保持登录」后，天真下载会在本机加密保存登录信息。取消勾选后，登录仅在本次运行期间有效。登录文件可用于访问你的账号，请勿分享。
+
+仅下载你有权获取的内容。本仓库用于发布安装包和使用说明。
